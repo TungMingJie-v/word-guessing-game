@@ -2,7 +2,6 @@ import random
 def game():
     words = ['apple', 'banana', 'coconut', 'durian', 'grape', 'lemon', 'watermelon']
     word = random.choice(words)
-    print (word)
     word2 = ''
     for i in word:
         word2 += '-'
@@ -14,10 +13,10 @@ def game():
             break
         else:
             if guess in word:
-                index = 1
+                index = 0
                 for char in word:
                     if guess == char:
-                        word2 = word2[:index-1] + guess + word2[index:]
+                        word2 = word2[:index] + guess + word2[index+1:]
                     index += 1
                 print(word2)
                 if word2 == word:
